@@ -1,0 +1,1236 @@
+{
+  "name": "Lead Qualification Workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json[\"Lead Score\"] }}",
+                    "rightValue": "Hot",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "c87690e9-2f9a-4efa-8221-3d681dd8e77d"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Hot"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "5ef92d27-f83e-4183-b2c8-cb8a5271de83",
+                    "leftValue": "={{ $json[\"Lead Score\"] }}",
+                    "rightValue": "Warm",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Warm"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "4834f329-a9d4-4d0a-8d37-2d155c06df97",
+                    "leftValue": "={{ $json[\"Lead Score\"] }}",
+                    "rightValue": "Cold",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Cold"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -160,
+        96
+      ],
+      "id": "1cf67adc-84b3-43f0-a1db-dba98409fcd8",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1Vg3LGwNbtG4xiRUCGed6Ns9EhWLoTMxNqV4_R58H4Hc",
+          "mode": "list",
+          "cachedResultName": "GrowthPath Lead Management Database",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Vg3LGwNbtG4xiRUCGed6Ns9EhWLoTMxNqV4_R58H4Hc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Vg3LGwNbtG4xiRUCGed6Ns9EhWLoTMxNqV4_R58H4Hc/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Email": "={{ $('Clean Data').item.json.email }}",
+            "Name": "={{ $('Clean Data').item.json.name }}",
+            "Phone": "={{ $('Clean Data').item.json.phone }}",
+            "Company": "={{ $('Clean Data').item.json.company }}",
+            "Services": "={{ $('Clean Data').item.json.services }}",
+            "Budget": "={{ $('Clean Data').item.json.budget }}",
+            "Timeline": "={{ $('Clean Data').item.json.timeline }}",
+            "Lead Score": "={{ $('Clean Data').item.json.lead_score }}",
+            "Status": "={{ $('Clean Data').item.json.status }}",
+            "Source": "Voiceflow",
+            "Inquiry Date": "={{ $('Clean Data').item.json.inquiry_date }}",
+            "Lead Id": "={{ $('Clean Data').item.json.leadId }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Lead Id",
+              "displayName": "Lead Id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Services",
+              "displayName": "Services",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Budget",
+              "displayName": "Budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Timeline",
+              "displayName": "Timeline",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Lead Score",
+              "displayName": "Lead Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Inquiry Date",
+              "displayName": "Inquiry Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Appointment Date",
+              "displayName": "Appointment Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Source",
+              "displayName": "Source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Meeting Link",
+              "displayName": "Meeting Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -336,
+        112
+      ],
+      "id": "3e3ff316-d2f5-48f0-a0a0-d392e3a3c51b",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "jSDugNYCQ6ufWGCL",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "emmanuelanyangbeso90@gmail.com",
+          "mode": "list",
+          "cachedResultName": "emmanuelanyangbeso90@gmail.com"
+        },
+        "start": "={{ $json.appointment_start }}",
+        "end": "={{ $json.appointment_end }}",
+        "additionalFields": {
+          "attendees": [],
+          "conferenceDataUi": {
+            "conferenceDataValues": {
+              "conferenceSolution": "hangoutsMeet"
+            }
+          },
+          "description": "=budget: {{$json.Budget}} \nServices: {{$json.Services}}",
+          "summary": "=Call with {{$json.Name}} - {{$json.Company}}"
+        }
+      },
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.3,
+      "position": [
+        288,
+        -32
+      ],
+      "id": "ffc2a29a-8faa-46a8-b5a5-8865c42732f6",
+      "name": "Create an event",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "XbsVjH92BUlmxumJ",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.creator.email }}",
+        "subject": "Your Meeting with GrowthPath Digital",
+        "message": "=<!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Consultation Confirmation</title>\n</head>\n<body style=\"margin:0; padding:0; background-color:#f4f6f9; font-family: Arial, Helvetica, sans-serif;\">\n\n  <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background-color:#f4f6f9; padding:40px 0;\">\n    <tr>\n      <td align=\"center\">\n\n        <table width=\"600\" cellpadding=\"0\" cellspacing=\"0\" style=\"background-color:#ffffff; border-radius:12px; overflow:hidden; box-shadow:0 8px 25px rgba(0,0,0,0.08);\">\n          \n          <!-- Header -->\n          <tr>\n            <td style=\"background: linear-gradient(135deg, #4CAF50, #2E7D32); padding:30px; text-align:center; color:#ffffff;\">\n              <h1 style=\"margin:0; font-size:26px;\">Consultation Confirmed 🎉</h1>\n              <p style=\"margin:8px 0 0; font-size:16px; opacity:0.9;\">We're excited to speak with you!</p>\n            </td>\n          </tr>\n\n          <!-- Body -->\n          <tr>\n            <td style=\"padding:35px 40px; color:#333333;\">\n\n              <p style=\"font-size:16px; margin-top:0;\">\n                Hi <strong>{{ $('Switch').item.json.Name }}</strong>,\n              </p>\n\n              <p style=\"font-size:16px; line-height:1.6;\">\n                Your consultation call has been successfully scheduled. Below are your meeting details:\n              </p>\n\n              <!-- Date & Time Box -->\n              <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background-color:#f8fafc; border-radius:10px; padding:20px; margin:25px 0;\">\n                <tr>\n                  <td style=\"font-size:15px; line-height:1.8; color:#444;\">\n                    📅 <strong>Date:</strong> {{ $json.start.dateTime }} <br>\n                    ⏰ <strong>Time:</strong> {{ $json.start.dateTime }} <br>\n                    🔗 <strong>Meeting Link:<{{ $json.hangoutLink }}/strong> \n                    <a href=\"[Google Meet link]\" style=\"color:#2E7D32; text-decoration:none; font-weight:bold;\">\n                      Join Google Meet\n                    </a>\n                  </td>\n                </tr>\n              </table>\n\n              <!-- Meeting Details -->\n              <h3 style=\"margin-bottom:15px; color:#2E7D32;\">Meeting Details</h3>\n\n              <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"font-size:15px; line-height:1.8; color:#444;\">\n                <tr>\n                  <td><strong>Company:</strong></td>\n                  <td>{{ $('Switch').item.json.Company }}</td>\n                </tr>\n                <tr>\n                  <td><strong>Services Discussed:</strong></td>\n                  <td>{{ $('Switch').item.json.Services }}</td>\n                </tr>\n                <tr>\n                  <td><strong>Budget Range:</strong></td>\n                  <td>{{ $('Clean Data').item.json.budget_formatted }}</td>\n                </tr>\n              </table>\n\n              <!-- Calendar Button -->\n              <div style=\"text-align:center; margin:35px 0;\">\n                <a href=\"[calendar link]\" \n                   style=\"background-color:#4CAF50; color:#ffffff; padding:14px 28px; text-decoration:none; border-radius:8px; font-size:15px; font-weight:bold; display:inline-block;\">\n                  ➕ Add to Calendar\n                </a>\n              </div>\n\n              <p style=\"font-size:16px; line-height:1.6;\">\n                If you have any questions before the call, feel free to reply to this email.\n              </p>\n\n              <p style=\"font-size:16px; margin-bottom:0;\">\n                See you then! <br><br>\n                <strong>GrowthPath Team</strong>\n              </p>\n\n            </td>\n          </tr>\n\n          <!-- Footer -->\n          <tr>\n            <td style=\"background-color:#f1f3f6; text-align:center; padding:20px; font-size:13px; color:#777;\">\n              © 2026 GrowthPath. All rights reserved.\n            </td>\n          </tr>\n\n        </table>\n\n      </td>\n    </tr>\n  </table>\n\n</body>\n</html>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        480,
+        -32
+      ],
+      "id": "beca2456-dcf0-4454-92b2-f33322f4c181",
+      "name": "Send a message",
+      "webhookId": "a375311f-9bc5-43de-aabd-b83b7e1e9aa7",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "LMO0rOXcPEENiivM",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1Vg3LGwNbtG4xiRUCGed6Ns9EhWLoTMxNqV4_R58H4Hc",
+          "mode": "list",
+          "cachedResultName": "GrowthPath Lead Management Database",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Vg3LGwNbtG4xiRUCGed6Ns9EhWLoTMxNqV4_R58H4Hc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Vg3LGwNbtG4xiRUCGed6Ns9EhWLoTMxNqV4_R58H4Hc/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Appointment Date": "={{ $('Create an event').item.json.start.dateTime }}",
+            "Meeting Link": "={{ $('Create an event').item.json.hangoutLink }}",
+            "Status": "Meeting Booked",
+            "Source": "Voiceflow",
+            "Lead Id": "={{ $('Append row in sheet').item.json['Lead Id'] }}"
+          },
+          "matchingColumns": [
+            "Lead Id"
+          ],
+          "schema": [
+            {
+              "id": "Lead Id",
+              "displayName": "Lead Id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Services",
+              "displayName": "Services",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Budget",
+              "displayName": "Budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Timeline",
+              "displayName": "Timeline",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Lead Score",
+              "displayName": "Lead Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Inquiry Date",
+              "displayName": "Inquiry Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Appointment Date",
+              "displayName": "Appointment Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Source",
+              "displayName": "Source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Meeting Link",
+              "displayName": "Meeting Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        688,
+        -32
+      ],
+      "id": "bd7a25a4-29dc-4e1b-af08-eb891f5c5d2a",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "jSDugNYCQ6ufWGCL",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://hooks.zapier.com/hooks/catch/26595392/u09jgbs/",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"leadId\": \"{{ $json['Lead ID'] }}\",\n  \"name\": \"{{$json.Name}}\",\n  \"email\": \"{{$json.Email}}\",\n  \"phone\": \"{{$json.Phone}}\",\n  \"company\": \"{{$json.Company}}\",\n  \"services\": \"{{$json.Services}}\",\n  \"budget\": \"{{$json.Budget}}\",\n  \"timeline\": \"{{$json.Timeline}}\",\n  \"leadScore\": \"{{ $json['Lead Score'] }}\",\n  \"status\": \"{{$json.Status}}\",\n  \"inquiryDate\": \"{{ $json['Inquiry Date'] }}\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        80,
+        112
+      ],
+      "id": "a0d0770a-c2a2-46b7-9813-29775edb39f5",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "new-lead",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -688,
+        96
+      ],
+      "id": "2a4ab5b3-d1e5-4a52-8cdb-239a7658eccc",
+      "name": "Webhook",
+      "webhookId": "a2b58c9c-811f-412d-b758-3157763fb381"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1Vg3LGwNbtG4xiRUCGed6Ns9EhWLoTMxNqV4_R58H4Hc",
+          "mode": "list",
+          "cachedResultName": "GrowthPath Lead Management Database",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Vg3LGwNbtG4xiRUCGed6Ns9EhWLoTMxNqV4_R58H4Hc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Vg3LGwNbtG4xiRUCGed6Ns9EhWLoTMxNqV4_R58H4Hc/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Email": "={{ $json.Email }}",
+            "Name": "={{ $json.Name }}",
+            "Phone": "={{ $json.Phone }}",
+            "Company": "={{ $json.Company }}",
+            "Services": "={{ $json.Services }}",
+            "Budget": "={{ $json.Budget }}",
+            "Timeline": "={{ $json.Timeline }}",
+            "Lead Score": "={{ $json['Lead Score'] }}",
+            "Inquiry Date": "={{ $json['Inquiry Date'] }}",
+            "Lead Id": "={{ $json['Lead Id'] }}",
+            "Source": "=Voiceflow",
+            "Status": "=Nurture"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Lead Id",
+              "displayName": "Lead Id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Services",
+              "displayName": "Services",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Budget",
+              "displayName": "Budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Timeline",
+              "displayName": "Timeline",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Lead Score",
+              "displayName": "Lead Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Inquiry Date",
+              "displayName": "Inquiry Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Appointment Date",
+              "displayName": "Appointment Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Source",
+              "displayName": "Source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Meeting Link",
+              "displayName": "Meeting Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        80,
+        288
+      ],
+      "id": "ad2b1b76-bbbd-4fd6-b002-1c3d95a230f9",
+      "name": "Append row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "jSDugNYCQ6ufWGCL",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1Vg3LGwNbtG4xiRUCGed6Ns9EhWLoTMxNqV4_R58H4Hc",
+          "mode": "list",
+          "cachedResultName": "GrowthPath Lead Management Database",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Vg3LGwNbtG4xiRUCGed6Ns9EhWLoTMxNqV4_R58H4Hc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Vg3LGwNbtG4xiRUCGed6Ns9EhWLoTMxNqV4_R58H4Hc/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Status": "Nurture",
+            "Lead Id": "={{ $('Switch').item.json['Lead Id'] }}",
+            "Source": "Voiceflow"
+          },
+          "matchingColumns": [
+            "Lead Id"
+          ],
+          "schema": [
+            {
+              "id": "Lead Id",
+              "displayName": "Lead Id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Services",
+              "displayName": "Services",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Budget",
+              "displayName": "Budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Timeline",
+              "displayName": "Timeline",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Lead Score",
+              "displayName": "Lead Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Inquiry Date",
+              "displayName": "Inquiry Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Appointment Date",
+              "displayName": "Appointment Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Source",
+              "displayName": "Source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Meeting Link",
+              "displayName": "Meeting Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        320,
+        112
+      ],
+      "id": "7a6cc615-74f4-4f64-9df3-2c4d5c093b95",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "jSDugNYCQ6ufWGCL",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "6129564998",
+        "text": "=⚡ New lead flow started! Time: {{ $now.toISO() }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -448,
+        -112
+      ],
+      "id": "a545a79a-d69c-4ae0-8f7b-4c60e06ba7ad",
+      "name": "Notify - Flow Started",
+      "webhookId": "f504250d-1dbf-49ec-83ab-941fc53be2f4",
+      "credentials": {
+        "telegramApi": {
+          "id": "nRlfmeFxPX1PUgjU",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get the incoming lead data\nconst leadData = $input.item.json.body || $input.item.json;\n\n// Create a unique lead ID\nconst leadId = Date.now().toString() + Math.floor(Math.random() * 1000);\n\n// Format budget (remove commas and convert to number)\nlet budget = leadData.budget || '0';\nif (typeof budget === 'string') {\n    budget = budget.replace(/,/g, '').replace(/[^0-9.]/g, '');\n    budget = parseFloat(budget) || 0;\n}\n\n// Determine lead score based on budget and timeline\nlet leadScore = 'Cold';\nif (budget >= 1000000 && leadData.timeline === 'Immediately') {\n    leadScore = 'Hot';\n} else if (budget >= 500000 || leadData.timeline === 'Immediately') {\n    leadScore = 'Warm';\n} else {\n    leadScore = 'Cold';\n}\n\n// Create formatted output\nreturn [{\n    leadId: leadId,\n    name: leadData.name || 'Unknown',\n    email: leadData.email || '',\n    phone: leadData.phone || '',\n    company: leadData.company || '',\n    services: leadData.services || '',\n    budget: budget,\n    budget_formatted: '₦' + budget.toLocaleString(),\n    timeline: leadData.timeline || 'Not specified',\n    lead_category: leadData.lead_category || leadScore,\n    lead_score: leadScore,\n    inquiry_date: new Date().toISOString(),\n    status: 'New',\n    source: 'Voiceflow Chatbot',\n    raw_data: leadData\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -512,
+        96
+      ],
+      "id": "92355565-e27b-47a1-898e-8a594d38f1cb",
+      "name": "Clean Data"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0A9WPM4R27",
+          "mode": "list",
+          "cachedResultName": "sales_department"
+        },
+        "text": "=🔥 NEW HOT LEAD & MEETING BOOKED 🔥  \n\nLead Details: \n• Name: Emmanuel Anyangbeso \n• Company: Cravings Bistro \n• Budget: ₦1,000,000 \n• Services: SEO \n• Phone: 09067052114 \n• Email: emmanuelanyangbeso90@gmail.com  \n\nMeeting: {{ $('Create an event').item.json.hangoutLink }}\nStatus: Ready for call",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.4,
+      "position": [
+        880,
+        -32
+      ],
+      "id": "371d17c7-0094-4153-aad3-dee206451763",
+      "name": "Sales Team Notified",
+      "webhookId": "51bfc786-5d15-4527-8949-0148af35ac49",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "4DHP0q9ilNYVWi6w",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "6129564998",
+        "text": "=✅ Lead flow completed!\nScore: {{ $json.score }}\nTime: {{ $now.toISO() }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        896,
+        288
+      ],
+      "id": "6047b6e1-9ffc-43d7-ac86-28dee577460d",
+      "name": "Notify - Flow Started1",
+      "webhookId": "f504250d-1dbf-49ec-83ab-941fc53be2f4",
+      "credentials": {
+        "telegramApi": {
+          "id": "nRlfmeFxPX1PUgjU",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $input.first().json;\n\nconst hours = [10, 11, 12, 13, 14, 15, 16];\nconst randomHour = hours[Math.floor(Math.random() * hours.length)];\n\nconst inquiryDate = data['Inquiry Date'] || data.inquiry_date || new Date().toISOString();\n\nconst startTime = DateTime.fromISO(inquiryDate)\n  .plus({ days: 1 })\n  .set({ hour: randomHour, minute: 0, second: 0 })\n  .toISO();\n\nconst endTime = DateTime.fromISO(inquiryDate)\n  .plus({ days: 1 })\n  .set({ hour: randomHour, minute: 30, second: 0 })\n  .toISO();\n\nreturn [{\n  json: {\n    ...data,\n    appointment_start: startTime,\n    appointment_end: endTime\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        80,
+        -32
+      ],
+      "id": "fa88c185-55a4-4585-9884-8a389569b47d",
+      "name": "Create Appointment date and time"
+    },
+    {
+      "parameters": {
+        "content": "AI Lead Qualification Workflow – Summary\n\nThis n8n workflow automates the entire lead handling process from intake to action.\nA Webhook captures incoming lead data, which is cleaned and stored in Google Sheets as a CRM record. A Switch node then classifies leads as Hot, Warm, or Cold based on predefined rules.\n\nHot Leads: Automatically scheduled (Google Calendar), CRM updated, confirmation sent, and sales team notified.\n\nWarm Leads: Sent to a nurture sequence and CRM updated.\n\nCold Leads: Logged for tracking and future retargeting.\n\nThe system ensures no lead is lost, prioritizes high-value prospects, and eliminates manual qualification.",
+        "height": 288,
+        "width": 1168
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -320,
+        -352
+      ],
+      "typeVersion": 1,
+      "id": "30d5680d-f144-4804-9f33-0eedb8b78c80",
+      "name": "Sticky Note"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Create Appointment date and time",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Append row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create an event": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Sales Team Notified",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Clean Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notify - Flow Started": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clean Data": {
+      "main": [
+        [
+          {
+            "node": "Notify - Flow Started",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sales Team Notified": {
+      "main": [
+        [
+          {
+            "node": "Notify - Flow Started1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Notify - Flow Started1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Notify - Flow Started1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Appointment date and time": {
+      "main": [
+        [
+          {
+            "node": "Create an event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "errorWorkflow": "bAHH1f65fv2IzQcr",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "f558ee0a-5b90-4aff-bc20-a19f84c1d076",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "dda4843850fa7e20f38f388bda7c90cce6ac610c0ad92e47751bc20d2bcdfb6c"
+  },
+  "id": "XVoCdGUjcmJEtz60",
+  "tags": []
+}

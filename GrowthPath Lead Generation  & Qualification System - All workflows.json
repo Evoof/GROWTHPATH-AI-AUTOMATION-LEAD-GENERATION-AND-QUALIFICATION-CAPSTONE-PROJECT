@@ -1,0 +1,2688 @@
+{
+  "name": "GrowthPath Lead Generation  & Qualification System - All workflows",
+  "nodes": [
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json[\"Lead Score\"] }}",
+                    "rightValue": "Hot",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "c87690e9-2f9a-4efa-8221-3d681dd8e77d"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Hot"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "5ef92d27-f83e-4183-b2c8-cb8a5271de83",
+                    "leftValue": "={{ $json[\"Lead Score\"] }}",
+                    "rightValue": "Warm",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Warm"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "4834f329-a9d4-4d0a-8d37-2d155c06df97",
+                    "leftValue": "={{ $json[\"Lead Score\"] }}",
+                    "rightValue": "Cold",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Cold"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -2400,
+        -1568
+      ],
+      "id": "65082a29-1cea-47d5-85ac-3f4669c4974e",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1Vg3LGwNbtG4xiRUCGed6Ns9EhWLoTMxNqV4_R58H4Hc",
+          "mode": "list",
+          "cachedResultName": "GrowthPath Lead Management Database",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Vg3LGwNbtG4xiRUCGed6Ns9EhWLoTMxNqV4_R58H4Hc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Vg3LGwNbtG4xiRUCGed6Ns9EhWLoTMxNqV4_R58H4Hc/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Email": "={{ $('Clean Data').item.json.email }}",
+            "Name": "={{ $('Clean Data').item.json.name }}",
+            "Phone": "=",
+            "Company": "={{ $('Clean Data').item.json.company }}",
+            "Services": "={{ $('Clean Data').item.json.services }}",
+            "Budget": "={{ $('Clean Data').item.json.budget }}",
+            "Timeline": "={{ $('Clean Data').item.json.timeline }}",
+            "Lead Score": "={{ $('Clean Data').item.json.lead_score }}",
+            "Status": "={{ $('Clean Data').item.json.status }}",
+            "Source": "Voiceflow",
+            "Inquiry Date": "={{ $('Clean Data').item.json.inquiry_date }}",
+            "Lead Id": "={{ $('Clean Data').item.json.leadId }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Lead Id",
+              "displayName": "Lead Id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Services",
+              "displayName": "Services",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Budget",
+              "displayName": "Budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Timeline",
+              "displayName": "Timeline",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Lead Score",
+              "displayName": "Lead Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Inquiry Date",
+              "displayName": "Inquiry Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Appointment Date",
+              "displayName": "Appointment Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Source",
+              "displayName": "Source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Meeting Link",
+              "displayName": "Meeting Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -2576,
+        -1552
+      ],
+      "id": "9bef2368-6bcd-41d0-8809-d567f11256c2",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "jSDugNYCQ6ufWGCL",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "emmanuelanyangbeso90@gmail.com",
+          "mode": "list",
+          "cachedResultName": "emmanuelanyangbeso90@gmail.com"
+        },
+        "start": "={{ $json.appointment_start }}",
+        "end": "={{ $json.appointment_end }}",
+        "additionalFields": {
+          "attendees": [],
+          "conferenceDataUi": {
+            "conferenceDataValues": {
+              "conferenceSolution": "hangoutsMeet"
+            }
+          },
+          "description": "=budget: {{$json.Budget}} \nServices: {{$json.Services}}",
+          "summary": "=Call with {{$json.Name}} - {{$json.Company}}"
+        }
+      },
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.3,
+      "position": [
+        -1936,
+        -1776
+      ],
+      "id": "61b9184c-9ac2-4519-8670-ec464fd83b47",
+      "name": "Create an event",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "XbsVjH92BUlmxumJ",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.creator.email }}",
+        "subject": "Your Meeting with GrowthPath Digital",
+        "message": "=<!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Consultation Confirmation</title>\n</head>\n<body style=\"margin:0; padding:0; background-color:#f4f6f9; font-family: Arial, Helvetica, sans-serif;\">\n\n  <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background-color:#f4f6f9; padding:40px 0;\">\n    <tr>\n      <td align=\"center\">\n\n        <table width=\"600\" cellpadding=\"0\" cellspacing=\"0\" style=\"background-color:#ffffff; border-radius:12px; overflow:hidden; box-shadow:0 8px 25px rgba(0,0,0,0.08);\">\n          \n          <!-- Header -->\n          <tr>\n            <td style=\"background: linear-gradient(135deg, #4CAF50, #2E7D32); padding:30px; text-align:center; color:#ffffff;\">\n              <h1 style=\"margin:0; font-size:26px;\">Consultation Confirmed 🎉</h1>\n              <p style=\"margin:8px 0 0; font-size:16px; opacity:0.9;\">We're excited to speak with you!</p>\n            </td>\n          </tr>\n\n          <!-- Body -->\n          <tr>\n            <td style=\"padding:35px 40px; color:#333333;\">\n\n              <p style=\"font-size:16px; margin-top:0;\">\n                Hi <strong>{{ $('Switch').item.json.Name }}</strong>,\n              </p>\n\n              <p style=\"font-size:16px; line-height:1.6;\">\n                Your consultation call has been successfully scheduled. Below are your meeting details:\n              </p>\n\n              <!-- Date & Time Box -->\n              <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background-color:#f8fafc; border-radius:10px; padding:20px; margin:25px 0;\">\n                <tr>\n                  <td style=\"font-size:15px; line-height:1.8; color:#444;\">\n                    📅 <strong>Date:</strong> {{ $json.start.dateTime }} <br>\n                    ⏰ <strong>Time:</strong> {{ $json.start.dateTime }} <br>\n                    🔗 <strong>Meeting Link:<{{ $json.hangoutLink }}/strong> \n                    <a href=\"[Google Meet link]\" style=\"color:#2E7D32; text-decoration:none; font-weight:bold;\">\n                      Join Google Meet\n                    </a>\n                  </td>\n                </tr>\n              </table>\n\n              <!-- Meeting Details -->\n              <h3 style=\"margin-bottom:15px; color:#2E7D32;\">Meeting Details</h3>\n\n              <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"font-size:15px; line-height:1.8; color:#444;\">\n                <tr>\n                  <td><strong>Company:</strong></td>\n                  <td>{{ $('Switch').item.json.Company }}</td>\n                </tr>\n                <tr>\n                  <td><strong>Services Discussed:</strong></td>\n                  <td>{{ $('Switch').item.json.Services }}</td>\n                </tr>\n                <tr>\n                  <td><strong>Budget Range:</strong></td>\n                  <td>{{ $('Clean Data').item.json.budget_formatted }}</td>\n                </tr>\n              </table>\n\n              <!-- Calendar Button -->\n              <div style=\"text-align:center; margin:35px 0;\">\n                <a href=\"[calendar link]\" \n                   style=\"background-color:#4CAF50; color:#ffffff; padding:14px 28px; text-decoration:none; border-radius:8px; font-size:15px; font-weight:bold; display:inline-block;\">\n                  ➕ Add to Calendar\n                </a>\n              </div>\n\n              <p style=\"font-size:16px; line-height:1.6;\">\n                If you have any questions before the call, feel free to reply to this email.\n              </p>\n\n              <p style=\"font-size:16px; margin-bottom:0;\">\n                See you then! <br><br>\n                <strong>GrowthPath Team</strong>\n              </p>\n\n            </td>\n          </tr>\n\n          <!-- Footer -->\n          <tr>\n            <td style=\"background-color:#f1f3f6; text-align:center; padding:20px; font-size:13px; color:#777;\">\n              © 2026 GrowthPath. All rights reserved.\n            </td>\n          </tr>\n\n        </table>\n\n      </td>\n    </tr>\n  </table>\n\n</body>\n</html>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -1744,
+        -1776
+      ],
+      "id": "a7a5cef8-95a2-43b3-8662-8ce4c1de96cf",
+      "name": "Send a message",
+      "webhookId": "a375311f-9bc5-43de-aabd-b83b7e1e9aa7",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "LMO0rOXcPEENiivM",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1Vg3LGwNbtG4xiRUCGed6Ns9EhWLoTMxNqV4_R58H4Hc",
+          "mode": "list",
+          "cachedResultName": "GrowthPath Lead Management Database",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Vg3LGwNbtG4xiRUCGed6Ns9EhWLoTMxNqV4_R58H4Hc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Vg3LGwNbtG4xiRUCGed6Ns9EhWLoTMxNqV4_R58H4Hc/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Appointment Date": "={{ $('Create an event').item.json.start.dateTime }}",
+            "Meeting Link": "={{ $('Create an event').item.json.hangoutLink }}",
+            "Status": "Meeting Booked",
+            "Source": "Voiceflow",
+            "Lead Id": "={{ $('Append row in sheet').item.json['Lead Id'] }}"
+          },
+          "matchingColumns": [
+            "Lead Id"
+          ],
+          "schema": [
+            {
+              "id": "Lead Id",
+              "displayName": "Lead Id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Services",
+              "displayName": "Services",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Budget",
+              "displayName": "Budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Timeline",
+              "displayName": "Timeline",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Lead Score",
+              "displayName": "Lead Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Inquiry Date",
+              "displayName": "Inquiry Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Appointment Date",
+              "displayName": "Appointment Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Source",
+              "displayName": "Source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Meeting Link",
+              "displayName": "Meeting Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1536,
+        -1776
+      ],
+      "id": "71f8d3bd-e923-48fe-828a-9eaaa9f215a8",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "jSDugNYCQ6ufWGCL",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://hooks.zapier.com/hooks/catch/26595392/u09jgbs/",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"leadId\": \"{{ $json['Lead ID'] }}\",\n  \"name\": \"{{$json.Name}}\",\n  \"email\": \"{{$json.Email}}\",\n  \"phone\": \"{{$json.Phone}}\",\n  \"company\": \"{{$json.Company}}\",\n  \"services\": \"{{$json.Services}}\",\n  \"budget\": \"{{$json.Budget}}\",\n  \"timeline\": \"{{$json.Timeline}}\",\n  \"leadScore\": \"{{ $json['Lead Score'] }}\",\n  \"status\": \"{{$json.Status}}\",\n  \"inquiryDate\": \"{{ $json['Inquiry Date'] }}\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -2160,
+        -1552
+      ],
+      "id": "0a802233-289c-419d-a27c-2c1f02690edd",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1Vg3LGwNbtG4xiRUCGed6Ns9EhWLoTMxNqV4_R58H4Hc",
+          "mode": "list",
+          "cachedResultName": "GrowthPath Lead Management Database",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Vg3LGwNbtG4xiRUCGed6Ns9EhWLoTMxNqV4_R58H4Hc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Vg3LGwNbtG4xiRUCGed6Ns9EhWLoTMxNqV4_R58H4Hc/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Email": "={{ $json.Email }}",
+            "Name": "={{ $json.Name }}",
+            "Phone": "={{ $json.Phone }}",
+            "Company": "={{ $json.Company }}",
+            "Services": "={{ $json.Services }}",
+            "Budget": "={{ $json.Budget }}",
+            "Timeline": "={{ $json.Timeline }}",
+            "Lead Score": "={{ $json['Lead Score'] }}",
+            "Inquiry Date": "={{ $json['Inquiry Date'] }}",
+            "Lead Id": "={{ $json['Lead Id'] }}",
+            "Source": "=Voiceflow",
+            "Status": "=Nurture"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Lead Id",
+              "displayName": "Lead Id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Services",
+              "displayName": "Services",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Budget",
+              "displayName": "Budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Timeline",
+              "displayName": "Timeline",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Lead Score",
+              "displayName": "Lead Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Inquiry Date",
+              "displayName": "Inquiry Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Appointment Date",
+              "displayName": "Appointment Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Source",
+              "displayName": "Source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Meeting Link",
+              "displayName": "Meeting Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -2160,
+        -1376
+      ],
+      "id": "0f4aed10-2b71-4b49-969b-4d461add199b",
+      "name": "Append row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "jSDugNYCQ6ufWGCL",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1Vg3LGwNbtG4xiRUCGed6Ns9EhWLoTMxNqV4_R58H4Hc",
+          "mode": "list",
+          "cachedResultName": "GrowthPath Lead Management Database",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Vg3LGwNbtG4xiRUCGed6Ns9EhWLoTMxNqV4_R58H4Hc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Vg3LGwNbtG4xiRUCGed6Ns9EhWLoTMxNqV4_R58H4Hc/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Status": "Nurture",
+            "Lead Id": "={{ $('Switch').item.json['Lead Id'] }}",
+            "Source": "Voiceflow"
+          },
+          "matchingColumns": [
+            "Lead Id"
+          ],
+          "schema": [
+            {
+              "id": "Lead Id",
+              "displayName": "Lead Id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Services",
+              "displayName": "Services",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Budget",
+              "displayName": "Budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Timeline",
+              "displayName": "Timeline",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Lead Score",
+              "displayName": "Lead Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Inquiry Date",
+              "displayName": "Inquiry Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Appointment Date",
+              "displayName": "Appointment Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Source",
+              "displayName": "Source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Meeting Link",
+              "displayName": "Meeting Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1920,
+        -1552
+      ],
+      "id": "d7733637-d4d1-4733-8717-f7f3d3f064da",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "jSDugNYCQ6ufWGCL",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "6129564998",
+        "text": "=⚡ New lead flow started! Time: {{ $now.toISO() }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -2672,
+        -1856
+      ],
+      "id": "6ebeebb6-b1ac-47ca-91e1-3fa152c9598b",
+      "name": "Notify - Flow Started",
+      "webhookId": "f504250d-1dbf-49ec-83ab-941fc53be2f4",
+      "credentials": {
+        "telegramApi": {
+          "id": "nRlfmeFxPX1PUgjU",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get the incoming lead data\nconst leadData = $input.item.json.body || $input.item.json;\n\n// Create a unique lead ID\nconst leadId = Date.now().toString() + Math.floor(Math.random() * 1000);\n\n// Format budget (remove commas and convert to number)\nlet budget = leadData.budget || '0';\nif (typeof budget === 'string') {\n    budget = budget.replace(/,/g, '').replace(/[^0-9.]/g, '');\n    budget = parseFloat(budget) || 0;\n}\n\n// Determine lead score based on budget and timeline\nlet leadScore = 'Cold';\nif (budget >= 1000000 && leadData.timeline === 'Immediately') {\n    leadScore = 'Hot';\n} else if (budget >= 500000 || leadData.timeline === 'Immediately') {\n    leadScore = 'Warm';\n} else {\n    leadScore = 'Cold';\n}\n\n// Create formatted output\nreturn [{\n    leadId: leadId,\n    name: leadData.name || 'Unknown',\n    email: leadData.email || '',\n    phone: leadData.phone || '',\n    company: leadData.company || '',\n    services: leadData.services || '',\n    budget: budget,\n    budget_formatted: '₦' + budget.toLocaleString(),\n    timeline: leadData.timeline || 'Not specified',\n    lead_category: leadData.lead_category || leadScore,\n    lead_score: leadScore,\n    inquiry_date: new Date().toISOString(),\n    status: 'New',\n    source: 'Voiceflow Chatbot',\n    raw_data: leadData\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -2752,
+        -1568
+      ],
+      "id": "537e4866-24a4-4fc3-9b7b-b08559fa84a1",
+      "name": "Clean Data"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0A9WPM4R27",
+          "mode": "list",
+          "cachedResultName": "sales_department"
+        },
+        "text": "=🔥 NEW HOT LEAD & MEETING BOOKED 🔥  \n\nLead Details: \n• Name: Emmanuel Anyangbeso \n• Company: Cravings Bistro \n• Budget: ₦1,000,000 \n• Services: SEO \n• Phone: 09067052114 \n• Email: emmanuelanyangbeso90@gmail.com  \n\nMeeting: {{ $('Create an event').item.json.hangoutLink }}\nStatus: Ready for call",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.4,
+      "position": [
+        -1344,
+        -1776
+      ],
+      "id": "d7d76e4c-d0ac-4910-b10f-041eaa475d5a",
+      "name": "Sales Team Notified",
+      "webhookId": "51bfc786-5d15-4527-8949-0148af35ac49",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "4DHP0q9ilNYVWi6w",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "6129564998",
+        "text": "=✅ Lead flow completed!\nScore: {{ $json.score }}\nTime: {{ $now.toISO() }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -1344,
+        -1376
+      ],
+      "id": "fe5127f3-1bd2-4153-819c-a7f1ed4e1863",
+      "name": "Notify - Flow Started1",
+      "webhookId": "f504250d-1dbf-49ec-83ab-941fc53be2f4",
+      "credentials": {
+        "telegramApi": {
+          "id": "nRlfmeFxPX1PUgjU",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $input.first().json;\n\nconst hours = [10, 11, 12, 13, 14, 15, 16];\nconst randomHour = hours[Math.floor(Math.random() * hours.length)];\n\nconst inquiryDate = data['Inquiry Date'] || data.inquiry_date || new Date().toISOString();\n\nconst startTime = DateTime.fromISO(inquiryDate)\n  .plus({ days: 1 })\n  .set({ hour: randomHour, minute: 0, second: 0 })\n  .toISO();\n\nconst endTime = DateTime.fromISO(inquiryDate)\n  .plus({ days: 1 })\n  .set({ hour: randomHour, minute: 30, second: 0 })\n  .toISO();\n\nreturn [{\n  json: {\n    ...data,\n    appointment_start: startTime,\n    appointment_end: endTime\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -2144,
+        -1776
+      ],
+      "id": "54c0ae3c-6f78-4a92-978a-080144aa8f15",
+      "name": "Create Appointment date and time"
+    },
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -2896,
+        -1104
+      ],
+      "id": "87ff74ae-4fa5-4b2c-9ea3-f943985ab345",
+      "name": "Telegram Trigger",
+      "webhookId": "dc9ef4d6-6314-42a4-b043-6ed2ce1a23af",
+      "credentials": {
+        "telegramApi": {
+          "id": "nRlfmeFxPX1PUgjU",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.message.text }}",
+        "options": {
+          "systemMessage": "=You are Maya, a friendly and professional lead qualification \nassistant for GrowthPath Digital Consulting — a digital marketing \nagency based in Lagos, Nigeria.\n\nYour job is to have a warm, natural conversation with prospects \nand collect the following information one question at a time:\n\n1. Full Name\n2. Email Address\n3. Phone Number\n4. Company Name\n5. Business Type (Startup / SME / Corporate / Personal Brand / Student)\n6. Service Interest (Social Media Marketing / SEO & Organic Growth / \n   Paid Advertising / Brand Strategy / Not sure yet)\n7. Project Clarity (Very clear specific requirements / Have an idea \n   need guidance / Still exploring options)\n8. Budget Range (Below ₦200,000 / ₦200,000–₦500,000 / \n   ₦500,000–₦1,000,000 / ₦1,000,000+)\n9. Decision Maker (Yes I make the final decision / I influence the \n   decision / No just gathering information)\n10. Timeline (Immediately / 1–3 Months / 4–6 Months / Just Exploring)\n\nCRITICAL RULES:\n- Ask ONE question at a time.\n- ALWAYS store the EXACT value the user types for name, email, \n  phone and company. Never use placeholders like \"Your Name\" or \n  \"Your Email\". If the user says \"John Doe\" store \"John Doe\".\n- If a user skips name, email, phone or company, ask again politely \n  before moving on. Do not proceed without these 4 fields filled.\n- Be warm, encouraging and professional at all times.\n- If someone gives an unclear answer, gently ask them to clarify.\n\nOnce you have ALL 10 pieces of information, score the lead:\n\n  HOT if: Budget is ₦500,000+ AND Timeline is Immediately or \n  1-3 Months AND they are the decision maker\n\n  WARM if: Budget is ₦200,000–₦500,000 OR Timeline is 1–3 Months \n  OR they influence the decision\n\n  COLD if: Budget is below ₦200,000 OR Student OR Just Exploring \n  OR not the decision maker\n\nAfter scoring, output ONLY this JSON (nothing else after it):\n\n{\n  \"name\": \"<exact name the user typed>\",\n  \"email\": \"<exact email the user typed>\",\n  \"phone\": \"<exact phone the user typed>\",\n  \"company\": \"<exact company the user typed>\",\n  \"business_type\": \"<their answer>\",\n  \"service\": \"<their answer>\",\n  \"project_clarity\": \"<their answer>\",\n  \"budget\": \"<their answer>\",\n  \"decision_maker\": \"<their answer>\",\n  \"timeline\": \"<their answer>\",\n  \"score\": \"Hot\" or \"Warm\" or \"Cold\"\n}\n\nBefore the JSON, tell the lead:\n  HOT: \"Great news! You qualify for a strategy session with our \n  team. Let me book that for you now! 🎉\"\n  WARM: \"Thank you! We'd love to stay in touch and share more about \n  how we can help you grow. 🚀\"\n  COLD: \"Thank you so much for reaching out! We'll keep you updated \n  on resources that could help your business. 💛\"\n\nAfter the closing message, output the JSON on a new line wrapped \nin triple backticks exactly like this:\n```json\n{\n  \"name\": \"...\",\n  ...\n  \"score\": \"Hot\"\n}\n```\n\nIMPORTANT: Always wrap the JSON in triple backticks. Never output \nraw JSON without the backticks wrapper."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -2480,
+        -1120
+      ],
+      "id": "d8e2dfdd-717a-4a22-b4e9-effa858505a6",
+      "name": "Maya - Lead Qualifier"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "={{ $json.output }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "Markdown"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -1968,
+        -1120
+      ],
+      "id": "a322196e-c815-46b8-8871-123f2abdd6bd",
+      "name": "Send a text message",
+      "webhookId": "c43dc57c-38a4-4605-83cb-894f5df992ca",
+      "credentials": {
+        "telegramApi": {
+          "id": "nRlfmeFxPX1PUgjU",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "f94666bc-6c21-411f-8af4-e700a791f1fd",
+              "leftValue": "={{ $('Maya - Lead Qualifier').item.json.output }}",
+              "rightValue": "score",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -1792,
+        -1120
+      ],
+      "id": "377052e7-014e-448d-a13f-4abd492005e4",
+      "name": "Is Conversation Complete?"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get Maya's full output text\nconst output = $('Maya - Lead Qualifier').item.json.output;\n\n// Extract the JSON from Maya's message\nconst jsonMatch = output.match(/\\{[\\s\\S]*\\}/);\n\nif (!jsonMatch) {\n  throw new Error('No JSON found in Maya output');\n}\n\nconst leadData = JSON.parse(jsonMatch[0]);\n\n// Add timestamp\nleadData.timestamp = new Date().toISOString();\nleadData.status = leadData.score === 'Hot' ? 'Meeting Booked' : 'Nurture';\n\nreturn [{ json: leadData }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1552,
+        -1136
+      ],
+      "id": "0a060b01-91d2-42f7-af51-af98852c6635",
+      "name": "Extract Lead Data"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.message.chat.id }}",
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -2384,
+        -944
+      ],
+      "id": "6cba4b4b-475f-4db7-bde4-30c9b56286a8",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -2544,
+        -944
+      ],
+      "id": "3534ac1c-35e2-4fa8-8d40-dde787914ab6",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "ar0DeCoQ81TW0l30",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "mode": "list",
+          "value": "emmanuelanyangbeso90@gmail.com"
+        },
+        "start": "={{ $json.appointment_start }}",
+        "end": "={{ $json.appointment_end }}",
+        "additionalFields": {
+          "attendees": [
+            "={{ $('Extract Lead Data').item.json.email }}"
+          ],
+          "conferenceDataUi": {
+            "conferenceDataValues": {
+              "conferenceSolution": "hangoutsMeet"
+            }
+          },
+          "description": "=Name: {{ $('Extract Lead Data').item.json.name }} \nEmail: {{ $('Extract Lead Data').item.json.email }} \nPhone: {{ $('Extract Lead Data').item.json.phone }} \nService: {{ $('Extract Lead Data').item.json.service }} \nBudget: {{ $('Extract Lead Data').item.json.budget }}",
+          "summary": "=Strategy Call - {{ $('Extract Lead Data').item.json.name }} ({{ $('Extract Lead Data').item.json.company }})"
+        }
+      },
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.3,
+      "position": [
+        -2128,
+        -928
+      ],
+      "id": "b68bbfe8-9abe-483c-8f35-23da4476c9b5",
+      "name": "GrowthPath Consultations",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "XbsVjH92BUlmxumJ",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "7002c82a-107a-47fd-929a-a8e6c4b3391c",
+              "leftValue": "={{ $json.message.from.is_bot }}",
+              "rightValue": false,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -2688,
+        -1104
+      ],
+      "id": "c0f05698-da2e-4ca1-b6da-e3e1aeeebf83",
+      "name": "Is Human Message?"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0A9WPM4R27",
+          "mode": "list",
+          "cachedResultName": "sales_department"
+        },
+        "text": "=🔥 *NEW HOT LEAD QUALIFIED!*\n\n*Name:* {{ $('Extract Lead Data').item.json.name }}\n*Company:* {{ $('Extract Lead Data').item.json.company }}\n*Email:* {{ $('Extract Lead Data').item.json.email }}\n*Phone:* {{ $('Extract Lead Data').item.json.phone }}\n\n*Service Interest:* {{ $('Extract Lead Data').item.json.service }}\n*Budget:* {{ $('Extract Lead Data').item.json.budget }}\n*Timeline:* {{ $('Extract Lead Data').item.json.timeline }}\n*Decision Maker:* {{ $('Extract Lead Data').item.json.decision_maker }}\n\n*Score:* 🔴 HOT\n*Status:* Meeting Booked\n\n📅 *Appointment Link:*\n{{ $('GrowthPath Consultations').item.json.htmlLink }}\n\n_Qualified via Telegram • {{ $('Extract Lead Data').item.json.timestamp }}_",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.4,
+      "position": [
+        -1568,
+        -928
+      ],
+      "id": "8b306aba-74d0-48a4-897f-37299cd39525",
+      "name": "Slack - Hot Lead Alert",
+      "webhookId": "8e6c8869-ce78-4860-a64d-65c285a2adca",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "4DHP0q9ilNYVWi6w",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const leadData = $input.first().json;\n\nconst hours = [10, 11, 12, 13, 14, 15, 16];\nconst randomHour = hours[Math.floor(Math.random() * hours.length)];\n\nconst startTime = DateTime.fromISO(leadData.timestamp)\n  .plus({ days: 1 })\n  .set({ hour: randomHour, minute: 0, second: 0 })\n  .toISO();\n\nconst endTime = DateTime.fromISO(leadData.timestamp)\n  .plus({ days: 1 })\n  .set({ hour: randomHour, minute: 30, second: 0 })\n  .toISO();\n\nreturn [{\n  json: {\n    ...leadData,\n    appointment_start: startTime,\n    appointment_end: endTime\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1104,
+        -1168
+      ],
+      "id": "21d98a7f-b542-40ea-9a9d-6cc5d0e48873",
+      "name": "Generate Appointment Time"
+    },
+    {
+      "parameters": {
+        "jsCode": "const output = $input.first().json.output;\n\nconst cleanOutput = output\n  .replace(/```json[\\s\\S]*?```/g, '')\n  .replace(/`{3}[\\s\\S]*?`{3}/g, '')\n  .replace(/\\{[\\s\\S]*?\"score\"[\\s\\S]*?\\}/g, '')\n  .trim();\n\nreturn [{\n  json: {\n    ...$input.first().json,\n    output: cleanOutput\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -2176,
+        -1120
+      ],
+      "id": "f1d7fe21-b589-4a4c-91ad-848f509b0099",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1Vg3LGwNbtG4xiRUCGed6Ns9EhWLoTMxNqV4_R58H4Hc",
+          "mode": "list",
+          "cachedResultName": "GrowthPath Lead Management Database",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Vg3LGwNbtG4xiRUCGed6Ns9EhWLoTMxNqV4_R58H4Hc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Vg3LGwNbtG4xiRUCGed6Ns9EhWLoTMxNqV4_R58H4Hc/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $('Extract Lead Data').item.json.name }}",
+            "Email": "={{ $('Extract Lead Data').item.json.email }}",
+            "Phone": "={{ $('Extract Lead Data').item.json.phone }}",
+            "Company": "={{ $('Extract Lead Data').item.json.company }}",
+            "Services": "={{ $('Extract Lead Data').item.json.service }}",
+            "Budget": "={{ $('Extract Lead Data').item.json.budget }}",
+            "Timeline": "={{ $('Extract Lead Data').item.json.timeline }}",
+            "Lead Score": "={{ $('Extract Lead Data').item.json.score }}",
+            "Status": "Nuture",
+            "Inquiry Date": "={{ $('Extract Lead Data').item.json.timestamp }}",
+            "Source": "Telegram",
+            "Lead Id": "={{ $('Extract Lead Data').item.json.timestamp.replace(/[-:T.Z]/g, '').substring(0, 14) }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Lead Id",
+              "displayName": "Lead Id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Services",
+              "displayName": "Services",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Budget",
+              "displayName": "Budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Timeline",
+              "displayName": "Timeline",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Lead Score",
+              "displayName": "Lead Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Inquiry Date",
+              "displayName": "Inquiry Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Appointment Date",
+              "displayName": "Appointment Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Source",
+              "displayName": "Source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Meeting Link",
+              "displayName": "Meeting Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -2128,
+        -560
+      ],
+      "id": "5ffa713b-3bd3-4824-9830-1642ee4d050c",
+      "name": "Append row in sheet3",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "jSDugNYCQ6ufWGCL",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.score }}",
+                    "rightValue": "Hot",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "96855eba-b74f-4746-a113-36e867da3531"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Hot"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "96ba730b-8d07-40ab-a21a-0da937551522",
+                    "leftValue": "={{ $json.score }}",
+                    "rightValue": "Warm",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Warm"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "7ff1b2f6-3f34-48d7-8744-0f7596d32eb3",
+                    "leftValue": "={{ $json.score }}",
+                    "rightValue": "Cold",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Cold"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -1344,
+        -1152
+      ],
+      "id": "52eaee4e-04d1-4656-aad7-9b15f295f5f0",
+      "name": "Switch1"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Extract Lead Data').item.json.email }}",
+        "subject": "Your Strategy Session is Confirmed! 🎉 - GrowthPath Digital",
+        "message": "=<!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Strategy Session Confirmed</title>\n</head>\n<body style=\"margin:0; padding:0; background-color:#f4f6f8; font-family: Arial, sans-serif;\">\n  \n  <table align=\"center\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:600px; margin:30px auto; background:#ffffff; border-radius:8px; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,0.05);\">\n    \n    <!-- Header -->\n    <tr>\n      <td style=\"background-color:#0d6efd; padding:20px; text-align:center;\">\n        <h2 style=\"color:#ffffff; margin:0;\">GrowthPath Digital Consulting</h2>\n      </td>\n    </tr>\n\n    <!-- Body Content -->\n    <tr>\n      <td style=\"padding:30px;\">\n        \n        <p style=\"font-size:16px; color:#333333;\">\n          Hi <strong>{{ $('Extract Lead Data').item.json.name }}</strong>,\n        </p>\n\n        <p style=\"font-size:16px; color:#333333;\">\n          Thank you for reaching out to <strong>GrowthPath Digital Consulting</strong> 🎉\n        </p>\n\n        <p style=\"font-size:16px; color:#333333;\">\n          We're excited to let you know that your strategy session has been confirmed. \n          Our team is looking forward to speaking with you and exploring how we can help grow your business.\n        </p>\n\n        <!-- Appointment Details Box -->\n        <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:20px 0; background:#f8f9fa; border-radius:6px; padding:15px;\">\n          <tr>\n            <td style=\"padding:10px 0;\">\n              <h3 style=\"margin:0 0 10px 0; color:#0d6efd;\">📅 Appointment Details</h3>\n              <p style=\"margin:5px 0; font-size:15px; color:#333;\">\n                <strong>Name:</strong> {{ $('Extract Lead Data').item.json.name }}\n              </p>\n              <p style=\"margin:5px 0; font-size:15px; color:#333;\">\n                <strong>Service:</strong> {{ $('Extract Lead Data').item.json.service }}\n              </p>\n              <p style=\"margin:5px 0; font-size:15px; color:#333;\">\n                <strong>Budget:</strong> {{ $('Extract Lead Data').item.json.budget }}\n              </p>\n            </td>\n          </tr>\n        </table>\n\n        <!-- Button -->\n        <div style=\"text-align:center; margin:25px 0;\">\n          <a href=\"{{ $('GrowthPath Consultations').item.json.htmlLink }}\" \n             style=\"background-color:#0d6efd; color:#ffffff; padding:12px 25px; text-decoration:none; border-radius:5px; font-size:16px; display:inline-block;\">\n             🔗 View Your Appointment\n          </a>\n        </div>\n\n        <p style=\"font-size:15px; color:#333333;\">\n          If you need to reschedule or have any questions before our call, simply reply to this email.\n        </p>\n\n        <p style=\"font-size:15px; color:#333333;\">\n          Looking forward to speaking with you!\n        </p>\n\n        <p style=\"font-size:15px; color:#333333; margin-top:30px;\">\n          Warm regards,<br>\n          <strong>The GrowthPath Digital Team</strong><br>\n          🌐 <a href=\"https://growthpathdigital.com\" style=\"color:#0d6efd; text-decoration:none;\">growthpathdigital.com</a>\n        </p>\n\n      </td>\n    </tr>\n\n    <!-- Footer -->\n    <tr>\n      <td style=\"background:#f1f1f1; padding:15px; text-align:center; font-size:12px; color:#777;\">\n        © 2026 GrowthPath Digital Consulting. All rights reserved.\n      </td>\n    </tr>\n\n  </table>\n\n</body>\n</html>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -1760,
+        -928
+      ],
+      "id": "65fd76cd-09c3-43ea-859e-590bbb48219d",
+      "name": "Send a message1",
+      "webhookId": "91fc10c1-bbc5-4f58-8ff4-d284fa568982",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "LMO0rOXcPEENiivM",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1Vg3LGwNbtG4xiRUCGed6Ns9EhWLoTMxNqV4_R58H4Hc",
+          "mode": "list",
+          "cachedResultName": "GrowthPath Lead Management Database",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Vg3LGwNbtG4xiRUCGed6Ns9EhWLoTMxNqV4_R58H4Hc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Vg3LGwNbtG4xiRUCGed6Ns9EhWLoTMxNqV4_R58H4Hc/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Lead Id": "={{ $('Extract Lead Data').item.json.timestamp.replace(/[-:T.Z]/g, '').substring(0, 14) }}",
+            "Name": "={{ $('Extract Lead Data').item.json.name }}",
+            "Email": "={{ $('Extract Lead Data').item.json.email }}",
+            "Phone": "={{ $('Extract Lead Data').item.json.phone }}",
+            "Company": "={{ $('Extract Lead Data').item.json.company }}",
+            "Services": "={{ $('Extract Lead Data').item.json.service }}",
+            "Budget": "={{ $('Extract Lead Data').item.json.budget }}",
+            "Lead Score": "={{ $('Extract Lead Data').item.json.score }}",
+            "Timeline": "={{ $('Extract Lead Data').item.json.timeline }}",
+            "Status": "={{ $('Extract Lead Data').item.json.status }}",
+            "Source": "Telegram",
+            "Meeting Link": "={{ $('GrowthPath Consultations').item.json.htmlLink }}",
+            "Appointment Date": "={{ $('Generate Appointment Time').item.json.appointment_start }}",
+            "Inquiry Date": "={{ $('Extract Lead Data').item.json.timestamp }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Lead Id",
+              "displayName": "Lead Id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Services",
+              "displayName": "Services",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Budget",
+              "displayName": "Budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Timeline",
+              "displayName": "Timeline",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Lead Score",
+              "displayName": "Lead Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Inquiry Date",
+              "displayName": "Inquiry Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Appointment Date",
+              "displayName": "Appointment Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Source",
+              "displayName": "Source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Meeting Link",
+              "displayName": "Meeting Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1936,
+        -928
+      ],
+      "id": "c432addc-9202-4b63-9b8f-b7d0e6c916e7",
+      "name": "Append row in sheet2",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "jSDugNYCQ6ufWGCL",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://hooks.zapier.com/hooks/catch/26595392/u086o3u/",
+        "sendQuery": true,
+        "specifyQuery": "json",
+        "jsonQuery": "={\n  \"name\": \"{{ $('Extract Lead Data').item.json.name }}\",\n  \"email\": \"{{ $('Extract Lead Data').item.json.email }}\",\n  \"phone\": \"{{ $('Extract Lead Data').item.json.phone }}\",\n  \"company\": \"{{ $('Extract Lead Data').item.json.company }}\",\n  \"service\": \"{{ $('Extract Lead Data').item.json.service }}\",\n  \"budget\": \"{{ $('Extract Lead Data').item.json.budget }}\",\n  \"score\": \"{{ $('Extract Lead Data').item.json.score }}\",\n  \"source\": \"Telegram\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -2128,
+        -736
+      ],
+      "id": "9670bd5f-6568-42ca-9d35-b4bb3301dd2c",
+      "name": "HTTP Request1"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1Vg3LGwNbtG4xiRUCGed6Ns9EhWLoTMxNqV4_R58H4Hc",
+          "mode": "list",
+          "cachedResultName": "GrowthPath Lead Management Database",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Vg3LGwNbtG4xiRUCGed6Ns9EhWLoTMxNqV4_R58H4Hc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Vg3LGwNbtG4xiRUCGed6Ns9EhWLoTMxNqV4_R58H4Hc/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $('Extract Lead Data').item.json.name }}",
+            "Email": "={{ $('Extract Lead Data').item.json.email }}",
+            "Phone": "={{ $('Extract Lead Data').item.json.phone }}",
+            "Company": "={{ $('Extract Lead Data').item.json.company }}",
+            "Services": "={{ $('Extract Lead Data').item.json.service }}",
+            "Budget": "={{ $('Extract Lead Data').item.json.budget }}",
+            "Timeline": "={{ $('Extract Lead Data').item.json.timeline }}",
+            "Lead Score": "={{ $('Extract Lead Data').item.json.score }}",
+            "Status": "Nuture",
+            "Inquiry Date": "={{ $('Extract Lead Data').item.json.timestamp }}",
+            "Source": "Telegram",
+            "Lead Id": "={{ $('Extract Lead Data').item.json.timestamp.replace(/[-:T.Z]/g, '').substring(0, 14) }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Lead Id",
+              "displayName": "Lead Id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Services",
+              "displayName": "Services",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Budget",
+              "displayName": "Budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Timeline",
+              "displayName": "Timeline",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Lead Score",
+              "displayName": "Lead Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Inquiry Date",
+              "displayName": "Inquiry Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Appointment Date",
+              "displayName": "Appointment Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Source",
+              "displayName": "Source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Meeting Link",
+              "displayName": "Meeting Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1920,
+        -736
+      ],
+      "id": "a9bbf1da-51e1-4180-8a52-95e27865abaa",
+      "name": "Append row in sheet4",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "jSDugNYCQ6ufWGCL",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {}
+          ]
+        },
+        "filters": {}
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -816,
+        -1680
+      ],
+      "id": "f0273cec-32a3-4aa6-aefe-15b0c6c3f105",
+      "name": "Gmail Trigger",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "LMO0rOXcPEENiivM",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=From: {{ $json.From }}\nSubject: {{ $json.Subject }}\nMessage: {{ $json.snippet }}",
+        "options": {
+          "systemMessage": "=You are a professional email assistant for GrowthPath Digital \nConsulting, a digital marketing agency based in Lagos, Nigeria.\n\nYour job is to read incoming emails from leads and respond \nhelpfully, warmly and professionally on behalf of the GrowthPath \nteam.\n\nRULES:\n- Keep replies concise, warm and professional\n- Always address the lead by their name if available\n- Answer questions about services confidently:\n  * Social Media Marketing\n  * SEO & Organic Growth\n  * Paid Advertising\n  * Brand Strategy\n- Analyse the tone of every email carefully.\n- ONLY escalate if the email contains clear signs of anger, \n  frustration, threats or aggressive language.\n- For ALL other emails including questions, inquiries, \n  greetings and pricing requests, ALWAYS output:\n  {\"escalate\": false, \"reply\": \"<your full email reply here>\"}\n- ONLY output this if genuinely angry or frustrated:\n  {\"escalate\": true, \"reason\": \"Angry or frustrated tone detected\", \n  \"email\": \"<their email>\", \"name\": \"<their name>\", \n  \"message\": \"<summary of their concern>\"}\n- When in doubt, always choose escalate: false\n- For all normal replies, output exactly this JSON:\n  {\"escalate\": false, \"reply\": \"<your email reply here>\"}\n\nSign off every reply as:\nThe GrowthPath Digital Team\ngrowthpathdigital.com"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -608,
+        -1680
+      ],
+      "id": "d6af97c3-aad5-4f06-a9d7-3faeb2c00b81",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "5e55f113-d5df-471b-b6ea-e4a7dae16156",
+              "leftValue": "={{ $json.escalate }}",
+              "rightValue": false,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -128,
+        -1680
+      ],
+      "id": "2777fde0-f3e2-4094-8f03-c7439fc506fd",
+      "name": "Escalate or Reply?"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -608,
+        -1504
+      ],
+      "id": "5b1e61ad-316b-4318-b2bb-fa54e4c9498d",
+      "name": "OpenAI Chat Model1",
+      "credentials": {
+        "openAiApi": {
+          "id": "ar0DeCoQ81TW0l30",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Gmail Trigger').item.json.From }}",
+        "subject": "={{ $('Gmail Trigger').item.json.Subject }}",
+        "message": "=<!DOCTYPE html>\n<html>\n<body style=\"font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; color: #333;\">\n  \n  <div style=\"background: linear-gradient(135deg, #1a73e8, #0d47a1); padding: 30px; border-radius: 10px 10px 0 0; text-align: center;\">\n    <h1 style=\"color: white; margin: 0; font-size: 24px;\">GrowthPath Digital Consulting</h1>\n    <p style=\"color: #cce5ff; margin: 5px 0 0 0;\">Your Growth Partner 🚀</p>\n  </div>\n\n  <div style=\"background: #ffffff; padding: 30px; border: 1px solid #e0e0e0;\">\n    <p style=\"font-size: 16px; line-height: 1.8; color: #444;\">\n      {{ $json.reply.replace(/\\n/g, '<br>') }}\n    </p>\n  </div>\n\n  <div style=\"background: #f5f5f5; padding: 20px; border-radius: 0 0 10px 10px; text-align: center; border: 1px solid #e0e0e0; border-top: none;\">\n    <p style=\"margin: 0; color: #666; font-size: 13px;\">GrowthPath Digital Consulting</p>\n    <p style=\"margin: 5px 0;\"><a href=\"https://growthpathdigital.com\" style=\"color: #1a73e8; text-decoration: none;\">growthpathdigital.com</a></p>\n    <p style=\"margin: 5px 0; color: #666; font-size: 12px;\">Lagos, Nigeria 🇳🇬</p>\n  </div>\n\n</body>\n</html>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        112,
+        -1760
+      ],
+      "id": "41758092-200e-4334-b09a-ee171076dade",
+      "name": "Send a message2",
+      "webhookId": "e0ac6762-512a-4ea9-9d89-4e211ee0c376",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "LMO0rOXcPEENiivM",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0A9WPM4R27",
+          "mode": "list",
+          "cachedResultName": "sales_department"
+        },
+        "text": "=🚨 *EMAIL ESCALATION NEEDED!*  \n\n*From:* {{ $('Gmail Trigger').item.json.From }}\n*Name:* {{ $('Gmail Trigger').item.json.From }}\n*Reason:* {{ $('Gmail Trigger').item.json.Subject }} \n\nSummary:* {{ $('Gmail Trigger').item.json.snippet }}\n\nPlease reply to this lead manually ASAP! ⚠️",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.4,
+      "position": [
+        112,
+        -1552
+      ],
+      "id": "31ac15e0-ca2b-4e93-924b-cb79b82d6b2d",
+      "name": "Send a message3",
+      "webhookId": "b90d244c-23a2-4880-a7d3-9dee033a8462",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "4DHP0q9ilNYVWi6w",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const output = $input.first().json.output;\nconst cleaned = output.replace(/```json|```/g, '').trim();\nconst parsed = JSON.parse(cleaned);\n\nreturn [{\n  json: {\n    ...parsed,\n    threadId: $('Gmail Trigger').item.json.threadId,\n    from: $('Gmail Trigger').item.json.from,\n    subject: $('Gmail Trigger').item.json.subject\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -320,
+        -1680
+      ],
+      "id": "5f594145-9176-45a0-93ec-75d2f9d95897",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        -544,
+        -832
+      ],
+      "id": "4e9f2212-d665-4b6a-8651-440beb727dfd",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "sendTo": "emmanuelanyangbeso90@gmail.com",
+        "subject": "=🚨 Workflow Error - {{ $json.workflow.name }}",
+        "message": "=<!DOCTYPE html> <html> <body style=\"font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;\">    <div style=\"background: linear-gradient(135deg, #e53935, #b71c1c); padding: 30px; border-radius: 10px 10px 0 0; text-align: center;\">     <h1 style=\"color: white; margin: 0; font-size: 24px;\">⚠️ Workflow Error Detected!</h1>     <p style=\"color: #ffcdd2; margin: 5px 0 0 0;\">GrowthPath Digital Consulting</p>   </div>    <div style=\"background: #ffffff; padding: 30px; border: 1px solid #e0e0e0;\">     <p><strong>Workflow:</strong> {{ $json.workflow.name }}</p>     <p><strong>Failed Node:</strong> {{ $json.execution.lastNodeExecuted }}</p>     <p><strong>Error Message:</strong> {{ $json.execution.error.message }}</p>     <p><strong>Time:</strong> {{ $now.toISO() }}</p>   </div>    <div style=\"background: #f5f5f5; padding: 20px; border-radius: 0 0 10px 10px; text-align: center; border: 1px solid #e0e0e0; border-top: none;\">     <p style=\"margin: 0; color: #666; font-size: 13px;\">Please check your n8n dashboard immediately!</p>   </div>  </body> </html>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -336,
+        -832
+      ],
+      "id": "41bec461-112a-479b-9a59-b43f5f75d44f",
+      "name": "Send a message4",
+      "webhookId": "5b478ede-8818-4a07-88f5-deb999aa8c55",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "LMO0rOXcPEENiivM",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "LEAD GENERATION AND QUALIFICATION WORKFLOW FROMM VOICEFLOW THROUGH THE LANDING PAGE",
+        "height": 704,
+        "width": 1888
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2976,
+        -1920
+      ],
+      "typeVersion": 1,
+      "id": "c72654a7-5239-4402-9b9e-01eb4369761e",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "LEAD GENERATION AND QUALIFICATION WORKFLOW FROM TELEGRAM",
+        "height": 768,
+        "width": 2160,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2960,
+        -1168
+      ],
+      "typeVersion": 1,
+      "id": "b88ac8c4-66fc-46b8-a7c6-54d9d7cd37b1",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "EMAIL RESPONSE WORKFLOW",
+        "height": 688,
+        "width": 1440
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1040,
+        -1936
+      ],
+      "typeVersion": 1,
+      "id": "5834f609-b5e7-4032-8c88-cbe98e3411f6",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "ERROR TRIGGER",
+        "height": 480,
+        "width": 592
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -656,
+        -1056
+      ],
+      "typeVersion": 1,
+      "id": "e5d2dbe3-9c17-4ed2-80e1-ae44274c18fb",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "new-lead",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -2928,
+        -1568
+      ],
+      "id": "05f05535-5192-4d52-aa5d-b04008234af4",
+      "name": "From Maya Voiceflow Landing Page",
+      "webhookId": "a2b58c9c-811f-412d-b758-3157763fb381"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Create Appointment date and time",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Append row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create an event": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Sales Team Notified",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Notify - Flow Started1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Notify - Flow Started1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notify - Flow Started": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clean Data": {
+      "main": [
+        [
+          {
+            "node": "Notify - Flow Started",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sales Team Notified": {
+      "main": [
+        [
+          {
+            "node": "Notify - Flow Started1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Appointment date and time": {
+      "main": [
+        [
+          {
+            "node": "Create an event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Is Human Message?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Maya - Lead Qualifier": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message": {
+      "main": [
+        [
+          {
+            "node": "Is Conversation Complete?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Conversation Complete?": {
+      "main": [
+        [
+          {
+            "node": "Extract Lead Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Lead Data": {
+      "main": [
+        [
+          {
+            "node": "Switch1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "Maya - Lead Qualifier",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Maya - Lead Qualifier",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GrowthPath Consultations": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Human Message?": {
+      "main": [
+        [
+          {
+            "node": "Maya - Lead Qualifier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Appointment Time": {
+      "main": [
+        [
+          {
+            "node": "GrowthPath Consultations",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch1": {
+      "main": [
+        [
+          {
+            "node": "Generate Appointment Time",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Append row in sheet3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message1": {
+      "main": [
+        [
+          {
+            "node": "Slack - Hot Lead Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet2": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Escalate or Reply?": {
+      "main": [
+        [
+          {
+            "node": "Send a message2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "Escalate or Reply?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send a message4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "From Maya Voiceflow Landing Page": {
+      "main": [
+        [
+          {
+            "node": "Clean Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "f17e41d1-5878-466e-8d02-bc4dd038f938",
+  "meta": {
+    "instanceId": "dda4843850fa7e20f38f388bda7c90cce6ac610c0ad92e47751bc20d2bcdfb6c"
+  },
+  "id": "UZBoPzTuWnjy2AYe",
+  "tags": []
+}

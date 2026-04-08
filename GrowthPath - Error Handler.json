@@ -1,0 +1,66 @@
+{
+  "name": "GrowthPath - Error Handler",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "84fcd422-7372-413f-af61-60a0b45e0912",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "sendTo": "emmanuelanyangbeso90@gmail.com",
+        "subject": "=🚨 Workflow Error - {{ $json.workflow.name }}",
+        "message": "=<!DOCTYPE html> <html> <body style=\"font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;\">    <div style=\"background: linear-gradient(135deg, #e53935, #b71c1c); padding: 30px; border-radius: 10px 10px 0 0; text-align: center;\">     <h1 style=\"color: white; margin: 0; font-size: 24px;\">⚠️ Workflow Error Detected!</h1>     <p style=\"color: #ffcdd2; margin: 5px 0 0 0;\">GrowthPath Digital Consulting</p>   </div>    <div style=\"background: #ffffff; padding: 30px; border: 1px solid #e0e0e0;\">     <p><strong>Workflow:</strong> {{ $json.workflow.name }}</p>     <p><strong>Failed Node:</strong> {{ $json.execution.lastNodeExecuted }}</p>     <p><strong>Error Message:</strong> {{ $json.execution.error.message }}</p>     <p><strong>Time:</strong> {{ $now.toISO() }}</p>   </div>    <div style=\"background: #f5f5f5; padding: 20px; border-radius: 0 0 10px 10px; text-align: center; border: 1px solid #e0e0e0; border-top: none;\">     <p style=\"margin: 0; color: #666; font-size: 13px;\">Please check your n8n dashboard immediately!</p>   </div>  </body> </html>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "50f4bc9d-786e-4d19-b4c0-54ab3be06aba",
+      "name": "Send a message",
+      "webhookId": "5b478ede-8818-4a07-88f5-deb999aa8c55",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "LMO0rOXcPEENiivM",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "ca4ba0a8-1d57-4f05-96c6-4583e34e75a6",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "dda4843850fa7e20f38f388bda7c90cce6ac610c0ad92e47751bc20d2bcdfb6c"
+  },
+  "id": "bAHH1f65fv2IzQcr",
+  "tags": []
+}
